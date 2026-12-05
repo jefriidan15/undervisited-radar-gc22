@@ -75,3 +75,35 @@ live recording session, in 2 write messages.
     not the VM — coordinator scans this repo against it before submitting.
 - About verified still set: homepage = race URL, topic = makefun.
 - NOT bundled, NOT submitted — coordinator's step.
+
+## REBUILD-2 (Dec 5, 2026 — second rebuild, sealed recording session)
+
+- The first gc22 rebuild's recording witnessed nothing (recorder still in its
+  startup scan), so its transcripts cannot be submitted. This rebuild
+  re-authored main.py from ALGORITHM_SPEC.md only (Variant B, 19 features)
+  inside a NEW live `makefun record` session (recording
+  01a24592-7189-7467-b1f5-ee82a7221a19, fully warmed up before this session
+  began). The old main.py was DELETED UNREAD and a fresh main.py was written
+  in 2 write messages.
+- Rebuild commit: 7463ff3 (on top of bf993e7)
+- Dev scores (kit checker, per case, rebuilt main.py):
+  - ex1: 1.0000 — output exactly ["g114"]
+  - p01 0.0000, p02 0.2346, p03 0.4693, p04 0.3392, p05 0.3392, p06 0.1374,
+    p07 0.2090, p08 0.7728, p09 0.2618, p10 1.0000, p11 1.0000, p12 1.0000
+  - grade-local (--driver process, python3.13 shim -> system python3):
+    44/100, 6/13 tests passed (ex1, p03, p08, p10, p11, p12 pass at bar 0.4);
+    L1 regrade reproduced byte for byte. Matches the spec's Variant B
+    expectations exactly.
+- Determinism: all 13 cases run twice; outputs byte-identical (cmp clean).
+- Secret gate (rebuilt tree, VM-side scan only):
+  - Exact-value scan vs westi API key file: 0 hits
+  - Keypair-3 scan incl. derived hex/base58/base64 encodings: 0 hits
+  - Generic secret-pattern grep: all matches VERIFIED FALSE POSITIVES —
+    "BEGIN PRIVATE KEY" x2 is this file's own prose (lines 26, 65); long
+    tokens are the public race slug, the owner wallet, git SHAs, and UUID
+    session/record ids in work/muse-usage.jsonl (untracked, not committed).
+  - Result: CLEAN
+  - NOTE: the gc22 keypair lives on the VPS (/root/makefun-keypair.json),
+    not the VM — coordinator scans this repo against it before submitting.
+- About verified still set: homepage = race URL, topic = makefun.
+- NOT bundled, NOT submitted — coordinator's step.
