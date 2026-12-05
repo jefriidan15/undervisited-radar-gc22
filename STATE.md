@@ -107,3 +107,15 @@ live recording session, in 2 write messages.
     not the VM — coordinator scans this repo against it before submitting.
 - About verified still set: homepage = race URL, topic = makefun.
 - NOT bundled, NOT submitted — coordinator's step.
+
+## SUBMISSION (gc22) — Dec 5, 2026 ~16:58 WIB
+- Submission: 01a2459f-caac-736f-9fd8-406ebfa566bd
+- Claim code: AF-QYKFS-YCM30-7Y5F7-XWNN0
+- Commit: 61088b1e2002371520faa03016e646d35548eeb9 (only .makefun/owner.json, LICENSE, STATE.md, main.py)
+- Recording: 01a24592-7189-7467-b1f5-ee82a7221a19 (sealed 2026-12-05T09:45:15Z, 58/58 records witnessed, rebuild agent 5cf78dc7)
+- Signed by wallet JR782RiBv2bdGFHuUzwhjPuWHxsURxcPVezBQyTR91H (gc22 payout wallet)
+- Stage at submit: checked, outcome not decided yet; Round 1 passed every validity check, grading under way
+- Checks: thinking_reproduces 79.7% (240/301 lines), thinking_priced 1 usage record (1,146,650 in / 9,618 out), thinking_turns 16, thinking_revised main.py 2 writes, thinking_committed pass, duplicate_snapshot pass, repo_created_after_open pass, transcripts_witnessed passed at recorded level (not witnessed in full — recorder scan timing note, same as westi), transcripts_run_record pass (7 instruction files collected via --context)
+- Submit path: from the VPS (keypair /root/makefun-keypair.json, never copied to VM). The first VPS attempt was refused for a missing receipt — fixed by copying the sealed receipt + session file + repo to the VPS at the same paths and merging the receipt into the VPS recordings.json; the second attempt was refused for missing instruction files — fixed with --context for the 6 harness config files + the make_fun_bounties skill. The submit then landed but the SSH pipe broke before the output returned; submission id + claim code recovered via `status --submission` (the CLI re-prints the claim code with the API key).
+- Note: the sealed session file on the VM was compacted after the seal (110,341 bytes at seal → 80,602 bytes now), so the VPS copy of the session file does not match the seal sha — the submit still accepted it (the site holds the sealed copy).
+- R2 cutoff Dec 6 05:12 WIB; score shows after round 2 judged. Results Dec 7 (final Dec 6 20:00Z).
